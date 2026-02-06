@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anjali Parmar ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 30px 25px;
+      border-radius: 18px;
+      text-align: center;
+      width: 340px;
+      box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-top: 0;
+      color: #444;
+      font-size: 14px;
+    }
+
+    .btn-container {
+      margin-top: 18px;
+      position: relative;
+      height: 130px;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      position: absolute;
+      transition: 0.12s ease;
+    }
+
+    #yesBtn {
+      background: #28a745;
+      color: white;
+      left: 50%;
+      transform: translateX(-110%);
+      top: 25px;
+    }
+
+    #noBtn {
+      background: #dc3545;
+      color: white;
+      left: 50%;
+      transform: translateX(10%);
+      top: 25px;
+    }
+
+    #message {
+      display: none;
+      margin-top: 18px;
+      font-size: 18px;
+      color: #ff0066;
+      font-weight: bold;
+    }
+
+    #subMessage {
+      display: none;
+      margin-top: 8px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .hearts {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 24px;
+      animation: floatUp 4s linear infinite;
+      opacity: 0.9;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    .kiss {
+      font-size: 30px;
+      animation: pop 0.4s ease-in-out infinite alternate;
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.2); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Hey Anjali Parmar 😄💌<br>Will you be my Valentine? ❤️</h1>
+    <p>(Warning: NO button is useless 😈😂)</p>
+
+    <div class="btn-container">
+      <button id="yesBtn">YES ✅</button>
+      <button id="noBtn">NO ❌</button>
+    </div>
+
+    <div id="message">Yayyyy!! ❤️🥰 I knew it 😌💘</div>
+    <div id="subMessage">Opening WhatsApp in 2 seconds... 💬✨</div>
+    <div class="kiss" id="kiss" style="display:none;">😘</div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const msg = document.getElementById("message");
+    const subMsg = document.getElementById("subMessage");
+    const heartsBox = document.getElementById("hearts");
+    const kiss = document.getElementById("kiss");
+
+    function moveNoButton() {
+      const container = document.querySelector(".btn-container");
+      const maxX = container.clientWidth - noBtn.clientWidth;
+      const maxY = container.clientHeight - noBtn.clientHeight;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+      noBtn.style.transform = "translateX(0)";
+    }
+
+    // NO runs away (desktop + mobile)
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("touchstart", moveNoButton);
+
+    // YES click event
+    yesBtn.addEventListener("click", () => {
+      msg.style.display = "block";
+      subMsg.style.display = "block";
+      kiss.style.display = "inline-block";
+
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+
+      startHearts();
+
+      // WhatsApp message
+      const text = encodeURIComponent(
+        "Yesss ❤️ I will be your Valentine 😄💘\nNow you owe me a cute date 😌✨"
+      );
+
+      // Redirect to WhatsApp after 2 sec
+      setTimeout(() => {
+        window.location.href = "https://wa.me/?text=" + text;
+      }, 2000);
+    });
+
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (20 + Math.random() * 20) + "px";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+        heartsBox.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 5000);
+      }, 220);
+    }
+  </script>
+
+</body>
+</html>
